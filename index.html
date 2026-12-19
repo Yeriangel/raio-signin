@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="no-referrer">
+<title>Roblox All-in-One · Signing in</title>
+<style>body{font:16px system-ui,sans-serif;background:#111214;color:#e8e8ea;display:grid;place-items:center;min-height:90vh;margin:0}div{max-width:420px;padding:28px;border:1px solid #2a2b30;border-radius:14px;background:#18191c}p{color:#b5b6bb;line-height:1.5;margin:0}</style>
+</head>
+<body>
+<div><h2 style="margin:0 0 10px;font-weight:600">Signing in…</h2><p id="t">Taking you back to Roblox All-in-One.</p></div>
+<script>
+// Sign in with Roblox returns here (Roblox doesn't accept workers.dev addresses for sign-in).
+// This page only passes Roblox's answer on to the Roblox All-in-One server, which finishes the check.
+var q = new URLSearchParams(location.search), out = new URLSearchParams();
+['code', 'state', 'error', 'error_description'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+if (out.get('state')) location.replace('https://raio-premium.mosherendi.workers.dev/roblox/callback?' + out.toString());
+else document.getElementById('t').textContent = 'Nothing to do here. Start from your Roblox profile with the Roblox All-in-One extension.';
+</script>
+</body>
+</html>
